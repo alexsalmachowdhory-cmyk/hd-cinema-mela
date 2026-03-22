@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>HD CINEMA MELA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{background:#020617;color:white;font-family:sans-serif;margin:0;}
+
+.header{font-size:32px;color:red;text-align:center;padding:15px;font-weight:bold;}
+
+.search{width:90%;margin:10px auto;display:block;padding:10px;border-radius:10px;border:none;}
+
+.container{text-align:center;}
+
+.btn{
+background:#dc2626;
+padding:8px 12px;
+border-radius:10px;
+margin:5px;
+display:inline-block;
+font-size:12px;
+cursor:pointer;
+}
+
+.cards{text-align:center;}
+
+.card{
+width:45%;
+display:inline-block;
+margin:10px;
+background:#111827;
+padding:8px;
+border-radius:10px;
+cursor:pointer;
+}
+
+img{width:100%;border-radius:10px;}
+
+.movie-name{font-size:13px;margin-top:5px;}
+
+#playerBox{display:none;text-align:center;padding:10px;}
+
+video{width:95%;border-radius:10px;margin-top:10px;}
+
+.download{
+background:red;
+padding:10px 15px;
+display:inline-block;
+margin:10px;
+border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">HD CINEMA MELA</div>
+
+<input id="search" class="search" placeholder="Search movie...">
+
+<div class="container">
+<span class="btn" onclick="filterMovie('all')">HOME</span>
+<span class="btn" onclick="filterMovie('bangla')">BANGLA</span>
+<span class="btn" onclick="filterMovie('hindi')">HINDI</span>
+<span class="btn" onclick="filterMovie('english')">ENGLISH</span>
+<span class="btn" onclick="filterMovie('tamil')">TAMIL</span>
+<span class="btn" onclick="filterMovie('tamilbangla')">TAMIL BANGLA</span>
+<span class="btn" onclick="filterMovie('korean')">KOREAN</span>
+</div>
+
+<div id="movies" class="cards"></div>
+
+<div id="playerBox">
+<h3 id="title"></h3>
+<video controls id="player"></video>
+<br>
+<a id="download" class="download">DOWNLOAD</a>
+</div>
+
+<script>
+let data = [
+{title:"Bangla Movie", cat:"bangla", img:"https://i.imgur.com/1.jpg", video:"https://www.w3schools.com/html/mov_bbb.mp4"},
+{title:"Hindi Movie", cat:"hindi", img:"https://i.imgur.com/2.jpg", video:"https://www.w3schools.com/html/movie.mp4"},
+{title:"English Movie", cat:"english", img:"https://i.imgur.com/3.jpg", video:"https://www.w3schools.com/html/mov_bbb.mp4"},
+{title:"Tamil Movie", cat:"tamil", img:"https://i.imgur.com/4.jpg", video:"https://www.w3schools.com/html/movie.mp4"},
+{title:"Tamil Bangla", cat:"tamilbangla", img:"https://i.imgur.com/5.jpg", video:"https://www.w3schools.com/html/mov_bbb.mp4"},
+{title:"Korean Movie", cat:"korean", img:"https://i.imgur.com/6.jpg", video:"https://www.w3schools.com/html/movie.mp4"}
+];
+
+function showMovies(list){
+let html="";
+list.forEach((m,i)=>{
+html += `
+<div class="card" onclick="playMovie(${i})">
+<img src="${m.img}">
+<div class="movie-name">${m.title}</div>
+</div>`;
+});
+document.getElementById("movies").innerHTML = html;
+}
+
+function filterMovie(cat){
+if(cat=="all"){ showMovies(data); return;}
+let filtered = data.filter(m=>m.cat==cat);
+showMovies(filtered);
+}
+
+function playMovie(i){
+let m = data[i];
+document.getElementById("title").innerText = m.title;
+document.getElementById("player").src = m.video;
+document.getElementById("download").href = m.video;
+
+document.getElementById("playerBox").style.display="block";
+window.scrollTo(0,document.body.scrollHeight);
+}
+
+document.getElementById("search").addEventListener("keyup", function(){
+let val = this.value.toLowerCase();
+let filtered = data.filter(m=>m.title.toLowerCase().includes(val));
+showMovies(filtered);
+});
+
+showMovies(data);
+</script>
+
+</body>
+</html>
